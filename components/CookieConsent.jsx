@@ -31,40 +31,27 @@ export default function CookieConsent() {
   if (!isVisible) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-gradient-to-r from-slate-900 to-slate-800 border-t border-cyan-500/30 shadow-2xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-white mb-2">We use cookies</h3>
-            <p className="text-sm text-gray-300">
-              We use cookies and similar technologies to help personalize content, tailor and measure ads, and provide a better experience. By clicking accept, you agree to this use of cookies.
-              <button onClick={openPrivacy} className="text-cyan-400 hover:text-cyan-300 ml-1 underline cursor-pointer bg-none border-none font-inherit">
-                Learn more
-              </button>
-            </p>
-          </div>
-
-          <button
-            onClick={() => setIsVisible(false)}
-            className="flex-shrink-0 text-gray-400 hover:text-white transition-colors"
-            aria-label="Close"
-          >
-            <X size={20} />
-          </button>
+    <div className="cookie" role="region" aria-label="Cookie consent">
+      <div className="cookie-in">
+        <div className="cookie-copy">
+          <p className="cookie-title">&gt; cookies.request</p>
+          <p>
+            We use cookies to personalize content, measure traffic and improve your experience. By clicking Accept, you
+            agree to this use of cookies.{" "}
+            <button type="button" className="cookie-link" onClick={openPrivacy}>
+              Learn more
+            </button>
+          </p>
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-3 mt-4">
-          <button
-            onClick={handleAccept}
-            className="flex-1 px-6 py-2 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-105"
-          >
+        <div className="cookie-actions">
+          <button type="button" className="btn btn-primary" onClick={handleAccept}>
             Accept
           </button>
-          <button
-            onClick={handleReject}
-            className="flex-1 px-6 py-2 bg-slate-700 hover:bg-slate-600 text-gray-200 font-semibold rounded-lg transition-all duration-200 border border-slate-600"
-          >
+          <button type="button" className="btn btn-ghost" onClick={handleReject}>
             Reject
+          </button>
+          <button type="button" className="x" aria-label="Close" onClick={() => setIsVisible(false)}>
+            <X size={18} />
           </button>
         </div>
       </div>
